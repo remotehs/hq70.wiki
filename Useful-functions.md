@@ -1,0 +1,49 @@
+## print
+```haskell
+print :: Show a => a -> IO ()
+print = putStrLn . show
+```
+
+```haskell
+ghci> print [1..5]
+[1,2,3,4,5]
+```
+
+## on
+```haskell
+import Data.Function
+on :: (b -> b -> c) -> (a -> b) -> a -> a -> c
+```
+
+```haskell
+ghci> (compare `on` fst) (5, 2) (1, 8)
+GT
+ghci> (compare `on` snd) (5, 2) (1, 8)
+LT
+```
+
+## Sum
+```haskell
+newtype Sum a = Sum {getSum :: a} 	-- Defined in ‘Data.Monoid’
+```
+
+```haskell
+ghci> import Data.Foldable
+ghci> :t fold
+fold :: (Foldable t, Monoid m) => t m -> m
+ghci> fold [Sum 1, Sum 2, Sum 3]
+Sum {getSum = 6}
+ghci> foldMap Sum [1..3]
+Sum {getSum = 6}
+```
+
+## Product
+```haskell
+newtype Product a = Product {getProduct :: a}
+  	-- Defined in ‘Data.Monoid’
+```
+
+```haskell
+ghci> foldMap Product [1..4]
+Product {getProduct = 24}
+```
