@@ -35,6 +35,10 @@ ghci> fold [Sum 1, Sum 2, Sum 3]
 Sum {getSum = 6}
 ghci> foldMap Sum [1..3]
 Sum {getSum = 6}
+ghci> Sum 3 `mappend` Sum 10
+Sum {getSum = 13}
+ghci> Sum 3 <> Sum 10
+Sum {getSum = 13}
 ```
 
 ## Product
@@ -46,4 +50,6 @@ newtype Product a = Product {getProduct :: a}
 ```haskell
 ghci> foldMap Product [1..4]
 Product {getProduct = 24}
+ghci> Product 3 <> Product 10
+Product {getProduct = 30}
 ```
