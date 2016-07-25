@@ -53,3 +53,25 @@ Product {getProduct = 24}
 ghci> Product 3 <> Product 10
 Product {getProduct = 30}
 ```
+
+## guard
+```haskell
+import Control.Monad
+guard :: GHC.Base.Alternative f => Bool -> f ()
+```
+
+```haskell
+ghci> :{
+ghci* do
+ghci*   x <- [1..5]
+ghci*   pure x
+ghci* :}
+[1,2,3,4,5]
+ghci> :{
+ghci* do
+ghci*   x <- [1..5]
+ghci*   guard $ even x
+ghci*   pure x
+ghci* :}
+[2,4]
+```
