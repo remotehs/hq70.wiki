@@ -22,6 +22,25 @@ ghci> (compare `on` snd) (5, 2) (1, 8)
 LT
 ```
 
+## nub, nubBy
+```haskell
+import Data.List
+nub :: Eq a => [a] -> [a]
+nubBy :: (a -> a -> Bool) -> [a] -> [a]
+```
+
+```haskell
+ghci> let ary = [1..5] ++ [3..8]
+ghci> ary
+[1,2,3,4,5,3,4,5,6,7,8]
+ghci> nub ary
+[1,2,3,4,5,6,7,8]
+ghci> nubBy (\x y -> x `mod` 3 == y `mod` 3) ary
+[1,2,3]
+ghci> nubBy ((==) `on` (`mod` 3)) ary
+[1,2,3]
+```
+
 ## Sum
 ```haskell
 newtype Sum a = Sum {getSum :: a} 	-- Defined in ‘Data.Monoid’
